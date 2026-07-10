@@ -1,14 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "enterprise-travel-planning-platform"
 version = "0.2.0"
-description = "Enterprise AI Travel Planning Platform using Google ADK and MCP"
+description = "Enterprise AI Travel Planning Platform using Google ADK, MCP and FastAPI"
+readme = "README.md"
 requires-python = ">=3.11"
+
+dependencies = [
+    "fastapi>=0.116.1",
+    "uvicorn[standard]>=0.35.0",
+    "pydantic>=2.11.7",
+    "python-dotenv>=1.1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.1",
+    "ruff>=0.12.3",
+    "black>=25.1.0",
+    "mypy>=1.17.0",
+    "pre-commit>=4.2.0",
+    "httpx>=0.28.1",
+]
 
 [tool.black]
 line-length = 100
 
 [tool.ruff]
 line-length = 100
+target-version = "py311"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

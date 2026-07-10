@@ -10,11 +10,11 @@ async def root():
     return {
         "application": "Enterprise Travel Planning Platform",
         "version": "0.2.0",
-        "status": "Running"
+        "status": "Running",
     }
 
 @app.get("/health")
 async def health():
     return {
-        "status": "Healthy"
+        "status": "Healthy",
     }
